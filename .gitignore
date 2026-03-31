@@ -1,0 +1,18 @@
+# Generated database — rebuild with clean.py + run_sql.py
+project.db
+
+# Raw data CSVs — download from data.gov.sg and LTA DataMall
+*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
