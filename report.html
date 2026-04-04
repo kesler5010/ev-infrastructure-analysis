@@ -53,9 +53,16 @@
   .rec-text strong { font-weight: 600; color: #1a1a1a; }
   hr.divider { border: none; border-top: 1px solid #e5e5e3; margin: 2.5rem 0; }
   footer { text-align: center; font-size: 12px; color: #bbb; padding: 2rem 0 1rem; }
-  @media (max-width: 680px) {
-    .metrics { grid-template-columns: repeat(2, 1fr); }
-    .two-col, .stat-grid, .risk-grid { grid-template-columns: 1fr; }
+
+  /* ─────────────────────────────────────────────────────────────
+     PDF PRINT SETTINGS
+  ────────────────────────────────────────────────────────────── */
+  @media print {
+    @page { size: auto; margin: 15mm; }
+    body { background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { max-width: 100%; padding: 0; }
+    .section { page-break-inside: avoid; } /* Prevents charts from splitting mid-way */
+    .chart-wrap { border: 1px solid #ccc; }
   }
 </style>
 </head>
@@ -74,15 +81,14 @@
 
   <hr class="divider">
 
-  <!-- FINDINGS 1 & 2 -->
   <div class="section">
     <p class="section-label">Findings 1 &amp; 2</p>
     <p class="section-head">Town coverage adequacy &mdash; outlets per HDB carpark</p>
-    <p class="section-desc">19 of 39 residential towns fall below the national median of 4.30 outlets/carpark. Red = underserved, green = adequate. The dashed blue line marks the median.</p>
+    <p class="section-desc">19 of 39 residential towns fall below the national median of 4.30 outlets/carpark. Red = underserved, green = adequate.</p>
     <div class="legend">
       <span><span class="swatch" style="background:#E24B4A"></span>Underserved (below median)</span>
       <span><span class="swatch" style="background:#639922"></span>Adequate (above median)</span>
-      <span><span class="swatch" style="background:#378ADD;width:20px;height:2px;border-radius:0"></span>National median (4.30)</span>
+      <span><span class="swatch" style="background:#378ADD;width:20px;height:2px;"></span>National median (4.30)</span>
     </div>
     <div class="chart-wrap">
       <div style="position:relative;width:100%;height:340px">
@@ -93,25 +99,22 @@
 
   <hr class="divider">
 
-  <!-- FINDING 3 -->
   <div class="section">
     <p class="section-label">Finding 3</p>
     <p class="section-head">Limbang is the most underserved residential town</p>
-    <p class="section-desc">Limbang has only 0.92 outlets per carpark &mdash; the only residential town below 1.0. It has zero fast chargers and a single operator controlling 100% of its chargers, compounding the gap.</p>
+    <p class="section-desc">Limbang has only 0.92 outlets per carpark &mdash; the only residential town below 1.0. It has zero fast chargers and a single operator controlling 100% of its chargers.</p>
     <div class="stat-grid">
-      <div class="stat-card"><div class="stat-card-title">Outlets per carpark</div><div class="stat-card-value">0.92</div><div class="stat-card-body">Only town below 1.0 &mdash; national median is 4.30</div></div>
-      <div class="stat-card"><div class="stat-card-title">Fast chargers (&ge;50kW)</div><div class="stat-card-value">0</div><div class="stat-card-body">Zero fast chargers &mdash; every outlet is slow-speed only</div></div>
-      <div class="stat-card"><div class="stat-card-title">Operator control</div><div class="stat-card-value">100%</div><div class="stat-card-body">SP Mobility controls all 12 chargers with no competitive fallback</div></div>
+      <div class="stat-card"><div class="stat-card-title">Outlets per carpark</div><div class="stat-card-value">0.92</div><div class="stat-card-body">National median is 4.30</div></div>
+      <div class="stat-card"><div class="stat-card-title">Fast chargers (&ge;50kW)</div><div class="stat-card-value">0</div><div class="stat-card-body">Zero fast chargers in town</div></div>
+      <div class="stat-card"><div class="stat-card-title">Operator control</div><div class="stat-card-value">100%</div><div class="stat-card-body">Controlled by SP Mobility</div></div>
     </div>
   </div>
 
   <hr class="divider">
 
-  <!-- FINDINGS 4 & 5 -->
   <div class="section">
     <p class="section-label">Findings 4 &amp; 5</p>
-    <p class="section-head">Fast charging concentrated in commercial corridors, not residential towns</p>
-    <p class="section-desc">Large residential towns like Woodlands (145 carparks) and Tampines (157 carparks) have far fewer fast chargers than commercial zones like Downtown and Jurong East, despite serving a far larger resident population.</p>
+    <p class="section-head">Fast charging concentrated in commercial corridors</p>
     <div class="legend">
       <span><span class="swatch" style="background:#B5D4F4"></span>HDB carparks</span>
       <span><span class="swatch" style="background:#378ADD"></span>Fast chargers (&ge;50kW)</span>
@@ -125,11 +128,9 @@
 
   <hr class="divider">
 
-  <!-- FINDING 6 -->
   <div class="section">
     <p class="section-label">Finding 6</p>
     <p class="section-head">Operator market share &amp; concentration risk</p>
-    <p class="section-desc">The top 5 operators control ~91% of all public chargers nationally. Four towns have 100% single-operator control &mdash; a supply resilience risk if that operator underinvests or exits the market.</p>
     <div class="chart-wrap">
       <div class="two-col">
         <div style="position:relative;width:100%;height:300px">
@@ -140,38 +141,49 @@
           <div id="pieLegend"></div>
           <div class="risk-alert">
             <p class="risk-alert-title">Single-operator towns (100% concentration)</p>
-            <p class="risk-alert-body">Limbang, Loyang, Pulau Ubin and Lim Chu Kang each have 100% of chargers controlled by SP Mobility. No competitive fallback exists.</p>
+            <p class="risk-alert-body">Limbang, Loyang, Pulau Ubin and Lim Chu Kang are all 100% controlled by SP Mobility.</p>
           </div>
         </div>
       </div>
     </div>
     <div class="risk-grid">
-      <div class="risk-card high"><p class="risk-card-title">&#9888; High risk &mdash; 4 towns (&ge;70%)</p><p class="risk-card-body">Limbang, Loyang, Pulau Ubin, Lim Chu Kang &mdash; all 100% SP Mobility with zero alternatives</p></div>
-      <div class="risk-card mod"><p class="risk-card-title">&#126; Moderate &mdash; 7 towns (50&ndash;69%)</p><p class="risk-card-body">Middle Road (59%), Bukit Batok (56%), Sengkang (54%), Punggol (53%), Jurong West (51%), Bedok (50%), Golden Mile (50%)</p></div>
-      <div class="risk-card ok"><p class="risk-card-title">&#10003; Competitive &mdash; 37 towns (&lt;50%)</p><p class="risk-card-body">Most residential towns have 2&ndash;3 active operators with meaningful share, providing supply resilience</p></div>
+      <div class="risk-card high"><p class="risk-card-title">&#9888; High risk &mdash; 4 towns (&ge;70%)</p><p class="risk-card-body">Limbang, Loyang, Pulau Ubin, Lim Chu Kang (100% SP Mobility)</p></div>
+      <div class="risk-card mod"><p class="risk-card-title">&#126; Moderate &mdash; 7 towns (50&ndash;69%)</p><p class="risk-card-body">Middle Road, Bukit Batok, Sengkang, Punggol, etc.</p></div>
+      <div class="risk-card ok"><p class="risk-card-title">&#10003; Competitive &mdash; 37 towns (&lt;50%)</p><p class="risk-card-body">Supply diversity provides healthy resilience.</p></div>
     </div>
   </div>
 
   <hr class="divider">
 
-  <!-- RECOMMENDATIONS -->
   <div class="section">
     <p class="section-label">Recommendations</p>
     <p class="section-head">Priority actions for LTA and operators</p>
-    <p class="section-desc">Based on the outlets/carpark ratio, operator concentration analysis, and fast charger gap findings.</p>
     <ul class="rec-list">
-      <li class="rec-item"><div class="rec-num">1</div><div class="rec-text"><strong>Prioritise Limbang immediately</strong> &mdash; 0.92 outlets/carpark, zero fast chargers, single operator. The most acute gap in the dataset and the only residential town below 1.0.</div></li>
-      <li class="rec-item"><div class="rec-num">2</div><div class="rec-text"><strong>Target large underserved towns for fast charger expansion</strong> &mdash; Woodlands, Tampines, Bedok, and Hougang combine high carpark counts with below-median coverage and few fast chargers. Investment here reaches the most residents per dollar.</div></li>
-      <li class="rec-item"><div class="rec-num">3</div><div class="rec-text"><strong>Investigate Sengkang and Punggol</strong> &mdash; both are high-density new towns with 102 carparks each, yet below the median at 3.51 and 3.53 outlets/carpark. As EV adoption rises in newer estates, demand will intensify quickly.</div></li>
-      <li class="rec-item"><div class="rec-num">4</div><div class="rec-text"><strong>Address operator concentration in single-operator towns</strong> &mdash; LTA should consider mandating minimum operator diversity in towns where one operator holds &gt;70% share, to protect supply resilience as EV adoption grows.</div></li>
+      <li class="rec-item">
+        <div class="rec-num">1</div>
+        <div class="rec-text"><strong>Prioritise Limbang immediately</strong> &mdash; 0.92 outlets/carpark, zero fast chargers, single operator. The most acute gap in the dataset and the only residential town below 1.0.</div>
+      </li>
+      <li class="rec-item">
+        <div class="rec-num">2</div>
+        <div class="rec-text"><strong>Target large underserved towns for fast charger expansion</strong> &mdash; Woodlands, Tampines, Bedok, and Hougang combine high carpark counts with below-median coverage and few fast chargers. Investment here reaches the most residents per dollar.</div>
+      </li>
+      <li class="rec-item">
+        <div class="rec-num">3</div>
+        <div class="rec-text"><strong>Investigate Sengkang and Punggol</strong> &mdash; both are high-density new towns with 102 carparks each, yet below the median at 3.51 and 3.53 outlets/carpark. As EV adoption rises in newer estates, demand will intensify quickly.</div>
+      </li>
+      <li class="rec-item">
+        <div class="rec-num">4</div>
+        <div class="rec-text"><strong>Address operator concentration in single-operator towns</strong> &mdash; LTA should consider mandating minimum operator diversity in towns where one operator holds &gt;70% share, to protect supply resilience as EV adoption grows.</div>
+      </li>
     </ul>
   </div>
 
-  <footer>Singapore EV Infrastructure Analysis &mdash; Data: LTA DataMall &times; data.gov.sg &mdash; January 2026</footer>
+  <footer>Singapore EV Infrastructure Analysis &mdash; January 2026</footer>
 </div>
 
 <script>
 const MEDIAN = 4.30;
+// Full list of 39 towns
 const towns = [
   {t:"Limbang",v:0.92},{t:"Queenstown",v:3.06},{t:"Macpherson",v:3.16},{t:"Golden Mile",v:3.22},
   {t:"Pasir Ris",v:3.29},{t:"Woodlands",v:3.46},{t:"Sengkang",v:3.51},{t:"Punggol",v:3.53},
@@ -192,28 +204,15 @@ new Chart(document.getElementById('barChart'), {
     datasets: [{
       data: towns.map(d => d.v),
       backgroundColor: towns.map(d => d.v < MEDIAN ? '#E24B4A' : '#639922'),
-      hoverBackgroundColor: towns.map(d => d.v < MEDIAN ? '#A32D2D' : '#3B6D11'),
-      borderRadius: 3, borderSkipped: false
+      borderRadius: 3
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: c => ` ${c.parsed.y.toFixed(2)} outlets/carpark` } }
-    },
+    plugins: { legend: { display: false } },
     scales: {
-      x: {
-        title: { display: true, text: 'Residential towns', font: { size: 12 }, color: '#888' },
-        grid: { display: false },
-        ticks: { font: { size: 9 }, color: '#555', maxRotation: 55, minRotation: 45, autoSkip: false }
-      },
-      y: {
-        title: { display: true, text: 'Outlets per carpark', font: { size: 12 }, color: '#888' },
-        min: 0, max: 50,
-        grid: { color: 'rgba(0,0,0,0.06)' },
-        ticks: { font: { size: 11 }, color: '#888' }
-      }
+      x: { ticks: { font: { size: 9 }, maxRotation: 55, minRotation: 45, autoSkip: false } },
+      y: { min: 0, max: 50 }
     }
   },
   plugins: [{
@@ -224,9 +223,6 @@ new Chart(document.getElementById('barChart'), {
       ctx.save();
       ctx.setLineDash([5,4]); ctx.strokeStyle='#378ADD'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.moveTo(x.left, yp); ctx.lineTo(x.right, yp); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle='#378ADD'; ctx.font='bold 11px Arial'; ctx.textAlign='right';
-      ctx.fillText('Median 4.30', x.right - 4, yp - 5);
       ctx.restore();
     }
   }]
@@ -244,28 +240,20 @@ new Chart(document.getElementById('fastChart'), {
   data: {
     labels: fast.map(d => d.t),
     datasets: [
-      {label:'HDB carparks',          data:fast.map(d=>d.cp), backgroundColor:'#B5D4F4', borderRadius:3},
-      {label:'Fast chargers (≥50kW)', data:fast.map(d=>d.f),  backgroundColor:'#378ADD', borderRadius:3}
+      {label:'HDB carparks', data:fast.map(d=>d.cp), backgroundColor:'#B5D4F4', borderRadius:3},
+      {label:'Fast chargers', data:fast.map(d=>d.f), backgroundColor:'#378ADD', borderRadius:3}
     ]
   },
-  options: {
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{mode:'index',intersect:false} },
-    scales:{
-      x:{grid:{display:false}, ticks:{font:{size:11},color:'#555'}},
-      y:{grid:{color:'rgba(0,0,0,0.06)'}, ticks:{font:{size:11},color:'#888'},
-         title:{display:true,text:'Count',font:{size:11},color:'#888'}}
-    }
-  }
+  options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} } }
 });
 
 const ops = [
-  {label:'SP Mobility',         pct:26.05, color:'#378ADD'},
+  {label:'SP Mobility', pct:26.05, color:'#378ADD'},
   {label:'ComfortDelGro Engie', pct:21.30, color:'#1D9E75'},
-  {label:'Shell Singapore',     pct:16.52, color:'#D85A30'},
-  {label:'Charge+',             pct:14.77, color:'#7F77DD'},
-  {label:'Strides YTL',         pct:12.62, color:'#BA7517'},
-  {label:'Others',              pct:8.74,  color:'#B4B2A9'},
+  {label:'Shell Singapore', pct:16.52, color:'#D85A30'},
+  {label:'Charge+', pct:14.77, color:'#7F77DD'},
+  {label:'Strides YTL', pct:12.62, color:'#BA7517'},
+  {label:'Others', pct:8.74, color:'#B4B2A9'},
 ];
 
 new Chart(document.getElementById('pieChart'), {
@@ -274,10 +262,7 @@ new Chart(document.getElementById('pieChart'), {
     labels: ops.map(o=>o.label),
     datasets:[{data:ops.map(o=>o.pct), backgroundColor:ops.map(o=>o.color), borderWidth:2, borderColor:'#fff'}]
   },
-  options:{
-    responsive:true, maintainAspectRatio:false, cutout:'58%',
-    plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.parsed.toFixed(1)}%`}}}
-  }
+  options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', plugins:{legend:{display:false}} }
 });
 
 const leg = document.getElementById('pieLegend');

@@ -20,6 +20,8 @@
 
 See [FINDINGS.md](FINDINGS.md) for the full analysis and methodology.
 
+**[View the full visual report →](Analysis Report.pdf)**
+
 ---
 
 ## Project Structure
