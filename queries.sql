@@ -1,11 +1,9 @@
 -- queries.sql
 -- Curated analytical queries for the EV Infrastructure project.
--- These queries are the SQL backbone of search.py's analysis modes.
--- Additional ad-hoc queries are included here as a reference/showcase.
--- Run individual queries via DB Browser for SQLite or search.py.
+-- Run individual queries via DB Browser for SQLite or any SQLite client.
 
 -- ═════════════════════════════════════════════════════════════════
--- SECTION 1: Town Coverage (backs search.py Mode 1)
+-- SECTION 1: Town Coverage
 -- ═════════════════════════════════════════════════════════════════
 
 -- Q1. Full town ranking by outlets per HDB carpark (residential only)
@@ -33,7 +31,7 @@ WHERE fast_charger_count = 0
 ORDER BY total_stations DESC;
 
 -- ═════════════════════════════════════════════════════════════════
--- SECTION 2: Operator Analysis (backs search.py Mode 2 & 5)
+-- SECTION 2: Operator Analysis
 -- ═════════════════════════════════════════════════════════════════
 
 -- Q3. National operator market share (Top 10)
@@ -76,7 +74,7 @@ ORDER BY avg_speed_kw DESC
 LIMIT 10;
 
 -- ═════════════════════════════════════════════════════════════════
--- SECTION 3: Speed Tiers (backs search.py Mode 3)
+-- SECTION 3: Speed Tiers
 -- ═════════════════════════════════════════════════════════════════
 
 -- Q7. Speed tier breakdown per town (slow / medium / fast)
@@ -100,11 +98,10 @@ WHERE planning_area IN (
 ORDER BY planning_area, charging_speed DESC;
 
 -- ═════════════════════════════════════════════════════════════════
--- SECTION 4: Proximity Search (backs search.py Mode 4)
+-- SECTION 4: Proximity Search
 -- ═════════════════════════════════════════════════════════════════
 
--- Q9. Chargers within ~500m of a given street
--- Note: Use search.py Mode 4 for the interactive version.
+-- Q9. Chargers within ~500m of a given street (example: PUNGGOL CENTRAL)
 WITH target AS (
     SELECT AVG(latitude) AS lat, AVG(longitude) AS lon
     FROM chargers

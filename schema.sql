@@ -92,7 +92,7 @@ CREATE INDEX "idx_charger_op"    ON "chargers"  ("operator");
 -- ─────────────────────────────────────────────────────────────────
 -- VIEW 1: fast_charging_hubs
 -- Chargers at 50kW or above.
--- Used by: queries.sql Q9, search.py Mode 3 (indirectly)
+-- Used by: queries.sql Q8, Q9
 -- ─────────────────────────────────────────────────────────────────
 CREATE VIEW "fast_charging_hubs" AS
 SELECT "id", "planning_area", "address", "operator", "charging_speed", "outlets"
@@ -102,7 +102,7 @@ WHERE "charging_speed" >= 50;
 -- ─────────────────────────────────────────────────────────────────
 -- VIEW 2: operator_dominance
 -- Charger count, outlet count, and avg speed per operator per town.
--- Used by: search.py Mode 2 (operator breakdown), Mode 5 (concentration)
+-- Used by: queries.sql Q4, Q5
 -- ─────────────────────────────────────────────────────────────────
 CREATE VIEW "operator_dominance" AS
 SELECT
@@ -118,7 +118,7 @@ GROUP BY "planning_area", "operator";
 -- VIEW 3: town_infrastructure_stats
 -- Aggregate EV supply metrics per planning area.
 -- Joins carpark_towns to include total_carparks and outlets_per_carpark.
--- Used by: search.py Mode 1, Mode 5, queries.sql Q1–Q3
+-- Used by: queries.sql Q1–Q3
 -- ─────────────────────────────────────────────────────────────────
 -- NOTE: carpark counts use a correlated subquery, NOT a JOIN.
 -- A JOIN on planning_area is one-to-many — every charger row matches
@@ -150,7 +150,7 @@ GROUP BY ch.planning_area;
 -- ─────────────────────────────────────────────────────────────────
 -- VIEW 4: operator_market_share
 -- Each operator's national share of chargers.
--- Used by: search.py Mode 2, queries.sql Q4, Q7
+-- Used by: queries.sql Q3, Q6
 -- ─────────────────────────────────────────────────────────────────
 CREATE VIEW "operator_market_share" AS
 SELECT
@@ -167,7 +167,7 @@ ORDER BY "total_stations" DESC;
 -- ─────────────────────────────────────────────────────────────────
 -- VIEW 5: speed_tier_breakdown
 -- Slow (<22kW) / Medium (22–49kW) / Fast (50kW+) split per town.
--- Used by: search.py Mode 3, queries.sql Q8
+-- Used by: queries.sql Q7
 -- ─────────────────────────────────────────────────────────────────
 CREATE VIEW "speed_tier_breakdown" AS
 SELECT

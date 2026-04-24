@@ -53,7 +53,7 @@ The initial scoring model assigned arbitrary weights to carpark features (night 
 Lift = P(feature | served carparks) / P(feature | all carparks)
 ```
 
-A lift > 1 would confirm a feature genuinely predicts charger placement, allowing data-derived weights to replace guessed ones.
+A lift > 1 means a feature is more prevalent among served carparks than in the general population — i.e., chargers are disproportionately placed where that feature exists — allowing data-derived weights to replace guessed ones.
 
 ### What the Data Revealed
 The lift analysis returned near-1.0 scores across every feature:
@@ -132,6 +132,8 @@ Woodlands (145 carparks), Tampines (157), Bedok (107), and Hougang (105) all ran
 | ⚠ High (≥70%) | 4 | Single operator monopoly |
 | ~ Moderate (50–69%) | 7 | Weak competition |
 | ✓ Competitive (<50%) | 37 | Multiple active operators |
+
+*Note: concentration analysis covers all 48 planning areas with chargers (39 residential + 9 non-residential), hence 4 + 7 + 37 = 48, not 39.*
 
 ---
 

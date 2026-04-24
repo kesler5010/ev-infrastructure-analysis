@@ -27,13 +27,14 @@ See [FINDINGS.md](FINDINGS.md) for the full analysis and methodology.
 ## Project Structure
 
 ```
-clean.py            — Loads CSVs, cleans data, builds project.db
-run_sql.py          — Creates all views, indexes, and the carpark_towns table
-analysis.py         — Town-level coverage analysis (analytical output)
-search.py           — Interactive 5-mode query tool
-schema.sql          — Database blueprint (documentation)
-queries.sql         — Curated SQL queries with findings annotated
-FINDINGS.md         — Full methodology, data cleaning notes, and findings
+clean.py              — Loads CSVs, cleans data, builds project.db
+run_sql.py            — Creates all views, indexes, and the carpark_towns table
+analysis.py           — Town-level coverage analysis (analytical output)
+schema.sql            — Database blueprint (documentation)
+queries.sql           — Curated SQL queries with findings annotated
+FINDINGS.md           — Full methodology, data cleaning notes, and findings
+Analysis Report.pdf   — Visual findings report
+requirements.txt      — Python dependencies
 ```
 
 ---
@@ -55,30 +56,13 @@ python clean.py
 python run_sql.py
 ```
 
-**4. Run the interactive analyser**
-```bash
-python search.py
-```
-
-**5. (Optional) View the full town coverage report**
+**4. (Optional) View the full town coverage report**
 ```bash
 python analysis.py
 ```
 
 > `project.db` is a generated file — it is not included in this repo.
 > Re-create it by running `clean.py` followed by `run_sql.py`.
-
----
-
-## Interactive Analyser Modes
-
-| Mode | Description |
-|------|-------------|
-| 1 | Town coverage ranked by outlets per HDB carpark |
-| 2 | Operator market share nationally and by town |
-| 3 | Speed tier breakdown (slow / medium / fast) per town |
-| 4 | Proximity search — find chargers within 500m of a street |
-| 5 | Operator concentration risk by town |
 
 ---
 

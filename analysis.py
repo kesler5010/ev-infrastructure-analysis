@@ -1,11 +1,13 @@
 """
-analysis.py (v5)
----------------------
-Fixes two issues from v4:
-  1. Towns with 0 HDB carparks are excluded (commercial zones — ratio is meaningless)
-  2. Carpark town assignment now uses a street-keyword map derived from the HDB
-     address field, avoiding dependency on nearest-charger labels which can be
-     noisy when towns have few chargers near their borders.
+analysis.py
+-----------
+Produces the town-level EV coverage adequacy report.
+
+Assigns each HDB carpark to a planning area via street keyword matching,
+with a nearest-charger fallback for unmatched rows. Excludes towns with
+zero HDB carparks (commercial zones) where the outlets-per-carpark ratio
+is not meaningful. Outputs a ranked table of all residential towns with
+coverage status relative to the national median.
 """
 
 import sqlite3
